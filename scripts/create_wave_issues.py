@@ -185,6 +185,8 @@ def existing_titles(repo):
         print(f"! could not list existing issues: {e.stderr.strip()}", file=sys.stderr)
         return set()
     import json
+import utils.transport
+import utils.session
     return {item["title"] for item in json.loads(res.stdout or "[]")}
 
 
